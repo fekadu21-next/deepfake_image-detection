@@ -14,6 +14,8 @@ __pycache__/
 
 # Folders to ignore (as requested)
 final_dataset/
+final_dataset_224/
+colab_package/
 raw_datasets/
 analysis/
 archive/
