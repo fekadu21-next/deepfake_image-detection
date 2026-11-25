@@ -14,6 +14,7 @@ __pycache__/
 
 # Folders to ignore (as requested)
 final_dataset/
+raw_datasets/
 analysis/
 archive/
 new_data/
