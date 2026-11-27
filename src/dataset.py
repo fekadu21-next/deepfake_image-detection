@@ -39,6 +39,10 @@ def build_tf_dataset(csv_path, dataset_root, batch_size=64, img_size=(224, 224),
     """
     df = pd.read_csv(csv_path)
     
+    # CRITICAL: Shuffle dataframe rows so classes are uniformly mixed across all batches
+    if is_training:
+        df = df.sample(frac=1.0, random_state=42).reset_index(drop=True)
+    
     # Resolve full image paths
     full_paths = [os.path.join(dataset_root, rel_path) for rel_path in df["image_path"]]
     labels = [CLASS_MAPPING[label] for label in df["class_label"]]
