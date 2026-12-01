@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+  html.dark ::-webkit-scrollbar-thumb { background: #1e293b; }
+  html.dark ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+}
+
+/* Scanline animation for hero HUD */
+@keyframes scanline {
+  0%   { top: -4px; }
+  100% { top: 100%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes orbitspin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scanbeam {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  12%  { opacity: 0.9; }
+  88%  { opacity: 0.9; }
+  100% { transform: translateY(520%); opacity: 0; }
+}
+
+@keyframes kenburnsA {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.07) translate3d(-1.5%, -1.5%, 0); }
+}
+
+@keyframes kenburnsB {
+  0%, 100% { transform: scale(1.05) translate3d(0, 0, 0); }
+  50%      { transform: scale(1) translate3d(1.5%, 1.5%, 0); }
+}
+
+@keyframes auroraPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.04); }
+}
+
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-scanbeam { animation: scanbeam 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.animate-kenburns-a { animation: kenburnsA 14s ease-in-out infinite; }
+.animate-kenburns-b { animation: kenburnsB 16s ease-in-out infinite; }
+.animate-aurora { animation: auroraPulse 7s ease-in-out infinite; }
+.animate-shimmer { animation: shimmerSweep 7.5s ease-in-out infinite; }
+
+@keyframes forensicScan {
+  0%   { top: -4px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes forensicScanH {
+  0%   { left: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.animate-forensic-scan   { animation: forensicScan  3s ease-in-out infinite; position: absolute; }
+.animate-forensic-scan-h { animation: forensicScanH 2.5s ease-in-out infinite 0.8s; position: absolute; }
+
+@keyframes fadeSlideUp {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-slide-up { animation: fadeSlideUp 0.5s ease-out forwards; }
+
+@keyframes barFill {
+  0%   { width: 0%; }
+  100% { width: var(--bar-width); }
+}
+.animate-bar-fill { animation: barFill 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+@keyframes verdictPop {
+  0%   { opacity: 0; transform: scale(0.88) translateY(8px); }
+  60%  { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-verdict-pop { animation: verdictPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 0px rgba(99,102,241,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(99,102,241,0); }
+}
+.animate-ring-pulse { animation: ringPulse 2s ease-in-out infinite; }

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepfake-forensics-api"
+version = "1.0.0"
+description = "FastAPI inference backend for Deepfake & Synthetic Image Forensics (EfficientNetV2-B2 TFLite)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0.1",
+    "numpy>=1.26.0,<2.0.0",
+    "pillow>=10.4.0",
+    "pydantic>=2.7.0",
+    "ai-edge-litert>=1.0.1",
+]
+
+[project.optional-dependencies]
+local = [
+    "tensorflow>=2.17.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

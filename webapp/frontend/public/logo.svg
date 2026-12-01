@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Rounded camera with scanner iris -->
+  <path d="M16 3L26 7V14C26 21 21.7 26.5 16 28.5C10.3 26.5 6 21 6 14V7L16 3Z" fill="#1d4ed8"/>
+  <rect x="10" y="11" width="12" height="9" rx="2" stroke="white" stroke-width="1.6"/>
+  <circle cx="16" cy="15.5" r="2.8" stroke="white" stroke-width="1.4"/>
+  <circle cx="19.5" cy="13" r="0.8" fill="white"/>
+</svg>

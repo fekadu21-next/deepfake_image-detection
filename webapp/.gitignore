@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Env files
+.env
+backend/.env
+frontend/.env
+
+# Downloaded models (fetched from Hugging Face at runtime)
+backend/models/
+*.tflite
+*.keras
+*.h5
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
